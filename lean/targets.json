@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-045228-1E99-GlauberNeighborhoodPassivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a simulated annealing run governed by Glauber dynamics and starting in a Gibbs distribution, define the neighbourhood passivity of state $i$ at step $k$ by Eq. (41).\n$$\nP_i(k)=\\sum_{j\\in N(i)}\n  \\frac{\\gamma_i(k+1)-\\gamma_j(k+1)}{\\gamma_i(k+1)+\\gamma_j(k+1)}\n  \\bigl(p_i(k)-p_j(k)\\bigr).\n$$\nMust $P_i(k)\\ge 0$ hold at every $k\\ge 0$ and every state $i$ for every run under the assumptions below?",
+          "title": "Neighbourhood passivity in Glauber annealing on connected regular graphs",
+          "value": "On a regular graph, Eq. (40) writes the discrete activity as one half minus the sum of the neighbourhood passivities divided by four times the degree. The question tests whether each local contribution is nonnegative throughout Glauber annealing."
+        },
+        "zh": {
+          "statement": "在从 Gibbs 分布出发、按 Glauber 动力学演化的模拟退火过程中，按式 (41) 定义状态 $i$ 在第 $k$ 步的邻域被动性。\n$$\nP_i(k)=\\sum_{j\\in N(i)}\n  \\frac{\\gamma_i(k+1)-\\gamma_j(k+1)}{\\gamma_i(k+1)+\\gamma_j(k+1)}\n  \\bigl(p_i(k)-p_j(k)\\bigr).\n$$\n在下列假设下，是否每次退火都在每一步 $k\\ge 0$、每个状态 $i$ 满足 $P_i(k)\\ge 0$？",
+          "title": "连通正则图上 Glauber 模拟退火的邻域被动性",
+          "value": "在正则图上，式 (40) 将离散活动量写成二分之一减去各点邻域被动性之和除以度数的四倍。此题检验这些局部贡献在 Glauber 退火过程中是否始终逐点非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yutong Luo",
+          "Yi-Zheng Zhen",
+          "Xiangjing Liu",
+          "Daniel Ebler",
+          "Oscar Dahlsten"
+        ],
+        "locator": "arXiv:2311.10424v1, §IV.B, p. 6, Eq. (41) and the preservation paragraph beginning “This assumption can be justified”. The chain and prime convention are on p. 5, Eqs. (30)–(32) and the text after Eq. (35). Fig. 2 on p. 7 supplies numerical evidence.",
+        "path": "README.md",
+        "prior_credit": "Luo, Zhen, Liu, Ebler and Dahlsten state the preservation expectation in §IV.B and supply numerical evidence in Fig. 2. TrureTuring proves a counterexample from a Gibbs start on the Petersen graph, at state 0 after one update.",
+        "revision": "bccf41eead18a4eccd937c28b1b3eb507abc5a86",
+        "sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1"
+      },
+      "state": "preparing",
+      "target_digest": "3e1521a194a819f6e0404887c5fa0dc4cf4b9596204093bf0d5e50c4195e870d"
+    }
+  }
 }

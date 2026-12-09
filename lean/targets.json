@@ -24,6 +24,30 @@
           "value": "在正则图上，式 (40) 将离散活动量写成二分之一减去各点邻域被动性之和除以度数的四倍。此题检验这些局部贡献在 Glauber 退火过程中是否始终逐点非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+        "correspondence": {
+          "conclusion": "For every such run, every step k and every vertex i, the sum in Eq. (41) is nonnegative using p(k) and the Gibbs weights at the next inverse temperature β(k+1).",
+          "correspondence": "The original publication JSON, English frozen manuscript and official Lean file agree in graph domain, Gibbs initialization, transition direction, time indexing and pointwise inequality. The Chinese publication expresses the same mathematics.",
+          "definitions": "Section II supplies the Gibbs law, Eqs. (30)–(32) the column transition and Eq. (41) the neighbour sum. The displayed tanh form follows from the ratio of the two Gibbs weights.",
+          "hypotheses": "A finite connected undirected simple graph has positive common degree. Energies are distinct real numbers. The schedule has positive and strictly increasing inverse temperature. The populations are probability vectors with a Gibbs start and follow the column Markov update.",
+          "reviewer": "site-review-pUmWbFtd1fyvjjdN-N3SoCzzyHkN4K299W-mqI4SyGE",
+          "scope": "The published title and assumptions specify connected simple regular graphs, distinct energies and strictly cooling positive-temperature schedules as the scope of the expectation. A witnessed failure inside that class also falsifies a universal statement over a class including these runs. Eq. (39) is a separate activity bound on the sum over vertices in Eq. (40). Eq. (47) expresses a rate comparison used by Proposition 1, Eq. (48) is an algebraic step there and Eq. (50) proposes an implication from spectral relaxation order to rate order. Section IV.G asks about the largest admissible partial-swap rate. These claims have separate conclusions and evidence.",
+          "source_statement": "arXiv:2311.10424v1, §IV.B, printed and PDF p. 6, Eq. (41) and the paragraph beginning “This assumption can be justified”. The Gibbs law is defined in §II, p. 2, and the column update and next-step prime convention are on p. 5, Eqs. (30)–(32) and the text after Eq. (35)."
+        },
+        "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+        "domains": "A finite connected undirected simple graph has positive common degree. Energies are distinct real numbers. The schedule has positive and strictly increasing inverse temperature. The populations are probability vectors with a Gibbs start and follow the column Markov update.",
+        "evidence": {
+          "audit_sha256": "06d893609cc3b419925a48ac9b2169f5091fa582d70ea78248024e1abf983979",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e75df5da9a24234d1430271ae7f94a2b8b8cf74c5b4c6aacf00c685704a4629b"
+        },
+        "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+        "preparer": "site-publication-bccf41eead18a4eccd937c28b1b3eb507abc5a86",
+        "reviewer": "site-review-pUmWbFtd1fyvjjdN-N3SoCzzyHkN4K299W-mqI4SyGE",
+        "source_sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1",
+        "target_digest": "3e1521a194a819f6e0404887c5fa0dc4cf4b9596204093bf0d5e50c4195e870d"
+      },
       "source": {
         "authors": [
           "Yutong Luo",
@@ -38,7 +62,7 @@
         "revision": "bccf41eead18a4eccd937c28b1b3eb507abc5a86",
         "sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e1521a194a819f6e0404887c5fa0dc4cf4b9596204093bf0d5e50c4195e870d"
     }
   }

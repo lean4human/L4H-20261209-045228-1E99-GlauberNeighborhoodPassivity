@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "regular-connected-neighbourhood",
+      "conclusion": "This fixes the common neighbourhood size used in Eq. (40) and the set for Eq. (41).",
+      "definitions": "The relation is symmetric, irreflexive and has n incoming neighbours at each vertex. Symmetry identifies the incoming and outgoing neighbourhoods and fromRel recovers the graph.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The graph is finite, simple, connected and of common degree n ≥ 1.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "All natural sizes N and n and all decidable adjacency relations on Fin N are quantified.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "energy-and-cooling",
+      "conclusion": "Every current and next temperature in the calculation lies in the scoped cooling schedule.",
+      "definitions": "Function.Injective is pairwise distinction and StrictMono imposes the stated cooling order.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The first inverse temperature is positive and all later inverse temperatures are greater.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "Every energy function into ℝ and schedule from ℕ into ℝ are quantified.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "gibbs-weights",
+      "conclusion": "The normalized Gibbs law supplies the start, acceptance probabilities and Eq. (41) weights.",
+      "definitions": "glauberGibbs divides the Boltzmann weight by the sum over all Fin N states.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The graph is nonempty, so the finite partition function is strictly positive.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "All sites and every inverse temperature evaluated by the schedule are covered.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "glauber-off-diagonal",
+      "conclusion": "An edge gets the Glauber jump probability and a nonedge gets zero.",
+      "definitions": "A uniform neighbour proposal contributes 1/n and Eq. (32) contributes the destination Gibbs ratio. The else branch of glauberJumpWeight is zero.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The positive degree and Gibbs denominator make the proposed probabilities well defined.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "Every distinct destination i and source j are covered at each update.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "glauber-diagonal",
+      "conclusion": "The diagonal is nonnegative and the complete source column sums to one.",
+      "definitions": "glauberTransition subtracts the weights in column j from one. Irreflexivity makes the weight at l=j vanish, so the sum equals the sum over l ≠ j.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "Each column has exactly n off-diagonal neighbours with individual weights between zero and 1/n.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "Every source column j has its own diagonal entry.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "gibbs-start-and-column-update",
+      "conclusion": "The recursion determines every p(t) and preserves probability distributions.",
+      "definitions": "isThermalGlauberRun requires nonnegative normalized populations, a Gibbs start, and the exact matrix-vector recursion of Eq. (30) using the next temperature.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The chain uses the Glauber transition at every step and starts at β(0).",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "All time-indexed real column vectors with these constraints are included.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "neighbourhood-passivity",
+      "conclusion": "The defined quantity is the local sum P_i(k) of the paper.",
+      "definitions": "glauberNeighborhoodPassivity implements the first expression of Eq. (41). Cancelling the partition function gives the alternative tanh(β(k+1)(E_j−E_i)/2) weight printed in the same equation.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The prime convention on p. 5 uses β(k+1) for both Gibbs weights and population differences use p(k).",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "For every k and i, the index j ranges over precisely the neighbours of i.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+      "clause": "pointwise-preservation",
+      "conclusion": "For every such run, every step k and every vertex i, the sum in Eq. (41) is nonnegative using p(k) and the Gibbs weights at the next inverse temperature β(k+1).",
+      "definitions": "The conclusion asks for the sign of the complete local sum at the vertex.",
+      "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+      "hypotheses": "The preceding graph, energy, cooling and thermal-run hypotheses apply.",
+      "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+      "quantifiers": "Every admitted graph, energy, schedule, run, step and vertex are quantified.",
+      "scope_and_credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e75df5da9a24234d1430271ae7f94a2b8b8cf74c5b4c6aacf00c685704a4629b",
+  "repository": "lean4human/L4H-20261209-045228-1E99-GlauberNeighborhoodPassivity",
+  "reviewer_operation": "site-review-pUmWbFtd1fyvjjdN-N3SoCzzyHkN4K299W-mqI4SyGE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "arXiv:2311.10424v1, §IV.B, printed and PDF p. 6, Eq. (41) and the paragraph beginning “This assumption can be justified”. The Gibbs law is defined in §II, p. 2, and the column update and next-step prime convention are on p. 5, Eqs. (30)–(32) and the text after Eq. (35). The original publication JSON, English frozen manuscript and official Lean file agree in graph domain, Gibbs initialization, transition direction, time indexing and pointwise inequality. The Chinese publication expresses the same mathematics. A finite connected undirected simple graph has positive common degree. Energies are distinct real numbers. The schedule has positive and strictly increasing inverse temperature. The populations are probability vectors with a Gibbs start and follow the column Markov update. For every such run, every step k and every vertex i, the sum in Eq. (41) is nonnegative using p(k) and the Gibbs weights at the next inverse temperature β(k+1). The published title and assumptions specify connected simple regular graphs, distinct energies and strictly cooling positive-temperature schedules as the scope of the expectation. A witnessed failure inside that class also falsifies a universal statement over a class including these runs. Eq. (39) is a separate activity bound on the sum over vertices in Eq. (40). Eq. (47) expresses a rate comparison used by Proposition 1, Eq. (48) is an algebraic step there and Eq. (50) proposes an implication from spectral relaxation order to rate order. Section IV.G asks about the largest admissible partial-swap rate. These claims have separate conclusions and evidence. Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+  "source_digest": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1",
+  "target_id": "proposition"
+}

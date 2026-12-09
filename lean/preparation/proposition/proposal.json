@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be the vertex set of a finite connected undirected simple graph. Each state $i$ has exactly $n\\ge 1$ neighbours $N(i)$.",
+      "id": "regular-connected-neighbourhood",
+      "lean_fragment": "glauberRegularNeighborhood n A → (SimpleGraph.fromRel A).Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real energies $E_i$ are pairwise distinct. The inverse temperatures satisfy $0<\\beta(0)<\\beta(1)<\\cdots$.",
+      "id": "energy-and-cooling",
+      "lean_fragment": "Function.Injective E → StrictMono β → 0 < β 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gamma_i(k)=\\frac{\\exp(-\\beta(k) E_i)}{\\sum_{\\ell\\in V}\\exp(-\\beta(k) E_\\ell)}.",
+      "id": "gibbs-weights",
+      "lean_fragment": "fun i => Real.exp (-b * E i) / ∑ j, Real.exp (-b * E j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_{ij}(k+1)=\\frac{\\gamma_i(k+1)}\n  {n\\bigl(\\gamma_i(k+1)+\\gamma_j(k+1)\\bigr)}.",
+      "id": "glauber-off-diagonal",
+      "lean_fragment": "glauberGibbs E b i / ((n : ℝ) * (glauberGibbs E b i + glauberGibbs E b j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $M_{jj}(k+1)=1-\\sum_{\\ell\\ne j}M_{\\ell j}(k+1)$",
+      "id": "glauber-diagonal",
+      "lean_fragment": "if i = j then 1 - ∑ l, glauberJumpWeight n A E b l j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each column $p(k)$ is a probability distribution and $p(0)=\\gamma(0)$.",
+      "id": "gibbs-start-and-column-update",
+      "lean_fragment": "(∀ t, (∀ i, 0 ≤ p t i) ∧ ∑ i, p t i = 1) ∧\n  p 0 = glauberGibbs E (β 0) ∧\n  (∀ t, p (t + 1) = (glauberTransition n A E (β (t + 1))).mulVec (p t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_i(k)=\\sum_{j\\in N(i)}\n  \\frac{\\gamma_i(k+1)-\\gamma_j(k+1)}{\\gamma_i(k+1)+\\gamma_j(k+1)}\n  \\bigl(p_i(k)-p_j(k)\\bigr).",
+      "id": "neighbourhood-passivity",
+      "lean_fragment": "∑ j ∈ Finset.univ.filter (fun j => A i j),\n    (glauberGibbs E (β (k + 1)) i - glauberGibbs E (β (k + 1)) j) /\n      (glauberGibbs E (β (k + 1)) i + glauberGibbs E (β (k + 1)) j) * (p k i - p k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $P_i(k)\\ge 0$ hold at every $k\\ge 0$ and every state $i$ for every run under the assumptions below?",
+      "id": "pointwise-preservation",
+      "lean_fragment": "∀ (k : ℕ) (i : Fin N), 0 ≤ glauberNeighborhoodPassivity A E β p k i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bccf41eead18a4eccd937c28b1b3eb507abc5a86",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the pointwise preservation expectation from a Gibbs start. A connected cubic Petersen graph gives a negative local value after one Glauber update.",
+      "credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten state the expectation in arXiv:2311.10424v1 (2023) and report numerical evidence in Fig. 2. TrureTuring supplies the subsequent formal Petersen-graph counterexample.",
+      "motivation": "On regular graphs, Eq. (40) expresses the activity in terms of the sum of the local passivities.",
+      "statement": "For a simulated annealing run governed by Glauber dynamics and starting in a Gibbs distribution, define the neighbourhood passivity of state $i$ at step $k$ by Eq. (41).\n$$\nP_i(k)=\\sum_{j\\in N(i)}\n  \\frac{\\gamma_i(k+1)-\\gamma_j(k+1)}{\\gamma_i(k+1)+\\gamma_j(k+1)}\n  \\bigl(p_i(k)-p_j(k)\\bigr).\n$$\nMust $P_i(k)\\ge 0$ hold at every $k\\ge 0$ and every state $i$ for every run under the assumptions below?",
+      "title": "Neighbourhood passivity in Glauber annealing on connected regular graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画从 Gibbs 分布出发的逐点保持性。连通三正则 Petersen 图经一次 Glauber 更新后出现负的局部值。",
+      "credit": "Yutong Luo、Yi-Zheng Zhen、Xiangjing Liu、Daniel Ebler 与 Oscar Dahlsten 在 2023 年预印本中提出保持性预期，图 2 给出数值证据。TrureTuring 随后给出 Petersen 图的形式化反例。",
+      "motivation": "在正则图上，式 (40) 通过各顶点的邻域被动性之和表达离散活度。",
+      "statement": "在从 Gibbs 分布出发、按 Glauber 动力学演化的模拟退火过程中，按式 (41) 定义状态 $i$ 在第 $k$ 步的邻域被动性。\n$$\nP_i(k)=\\sum_{j\\in N(i)}\n  \\frac{\\gamma_i(k+1)-\\gamma_j(k+1)}{\\gamma_i(k+1)+\\gamma_j(k+1)}\n  \\bigl(p_i(k)-p_j(k)\\bigr).\n$$\n在下列假设下，是否每次退火都在每一步 $k\\ge 0$、每个状态 $i$ 满足 $P_i(k)\\ge 0$？",
+      "title": "连通正则图上 Glauber 模拟退火的邻域被动性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-045228-1E99-GlauberNeighborhoodPassivity",
+  "review_scope": {
+    "boundary_cases": "The positive degree and connectedness ensure an inhabited graph with at least two vertices. Every Gibbs weight and each sum of two such weights is positive. The inequality includes equality and step zero. In a finite run the test at k uses the prefix through temperature k+1.",
+    "correspondence": {
+      "conclusion": "For every such run, every step k and every vertex i, the sum in Eq. (41) is nonnegative using p(k) and the Gibbs weights at the next inverse temperature β(k+1).",
+      "correspondence": "The original publication JSON, English frozen manuscript and official Lean file agree in graph domain, Gibbs initialization, transition direction, time indexing and pointwise inequality. The Chinese publication expresses the same mathematics.",
+      "definitions": "Section II supplies the Gibbs law, Eqs. (30)–(32) the column transition and Eq. (41) the neighbour sum. The displayed tanh form follows from the ratio of the two Gibbs weights.",
+      "hypotheses": "A finite connected undirected simple graph has positive common degree. Energies are distinct real numbers. The schedule has positive and strictly increasing inverse temperature. The populations are probability vectors with a Gibbs start and follow the column Markov update.",
+      "reviewer": "site-review-pUmWbFtd1fyvjjdN-N3SoCzzyHkN4K299W-mqI4SyGE",
+      "scope": "The published title and assumptions specify connected simple regular graphs, distinct energies and strictly cooling positive-temperature schedules as the scope of the expectation. A witnessed failure inside that class also falsifies a universal statement over a class including these runs. Eq. (39) is a separate activity bound on the sum over vertices in Eq. (40). Eq. (47) expresses a rate comparison used by Proposition 1, Eq. (48) is an algebraic step there and Eq. (50) proposes an implication from spectral relaxation order to rate order. Section IV.G asks about the largest admissible partial-swap rate. These claims have separate conclusions and evidence.",
+      "source_statement": "arXiv:2311.10424v1, §IV.B, printed and PDF p. 6, Eq. (41) and the paragraph beginning “This assumption can be justified”. The Gibbs law is defined in §II, p. 2, and the column update and next-step prime convention are on p. 5, Eqs. (30)–(32) and the text after Eq. (35)."
+    },
+    "dependencies": "The frozen target imports Mathlib real exponentials, simple graph connectedness and matrix multiplication. It elaborates under Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The formal disproof uses the fixed TrureTuring result.",
+    "domains": "A finite connected undirected simple graph has positive common degree. Energies are distinct real numbers. The schedule has positive and strictly increasing inverse temperature. The populations are probability vectors with a Gibbs start and follow the column Markov update.",
+    "nonvacuity": "The connected cubic Petersen graph with ten distinct energies, positive strictly increasing inverse temperatures and recursively updated Gibbs-start populations satisfies every premise. The fixed declaration witnesses the full run and evaluates state 0 at step 1.",
+    "preparer": "site-publication-bccf41eead18a4eccd937c28b1b3eb507abc5a86",
+    "reviewer": "site-review-pUmWbFtd1fyvjjdN-N3SoCzzyHkN4K299W-mqI4SyGE",
+    "source_sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1",
+    "target_digest": "3e1521a194a819f6e0404887c5fa0dc4cf4b9596204093bf0d5e50c4195e870d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yutong Luo",
+      "Yi-Zheng Zhen",
+      "Xiangjing Liu",
+      "Daniel Ebler",
+      "Oscar Dahlsten"
+    ],
+    "locator": "arXiv:2311.10424v1, §IV.B, p. 6, Eq. (41) and the preservation paragraph beginning “This assumption can be justified”. The chain and prime convention are on p. 5, Eqs. (30)–(32) and the text after Eq. (35). Fig. 2 on p. 7 supplies numerical evidence.",
+    "path": "README.md",
+    "prior_credit": "Luo, Zhen, Liu, Ebler and Dahlsten state the preservation expectation in §IV.B and supply numerical evidence in Fig. 2. TrureTuring proves a counterexample from a Gibbs start on the Petersen graph, at state 0 after one update.",
+    "revision": "bccf41eead18a4eccd937c28b1b3eb507abc5a86",
+    "sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1"
+  },
+  "source_digest": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1",
+  "sources": {
+    "README.md": {
+      "sha256": "5a582f45f07110d840be68f739245f764972c9017bd301708fa96af862de3ba1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Matrix.Mul\n\nopen scoped BigOperators\n\n/-- A symmetric, loopless neighbourhood with the same positive degree at every state. -/\ndef glauberRegularNeighborhood {N : ℕ} (n : ℕ)\n    (A : Fin N → Fin N → Prop) [DecidableRel A] : Prop :=\n  1 ≤ n ∧\n  (∀ i j, A i j → A j i) ∧\n  (∀ i, ¬ A i i) ∧\n  (∀ j, (Finset.univ.filter (fun i => A i j)).card = n)\n\n/-- The Gibbs distribution at inverse temperature b. -/\nnoncomputable def glauberGibbs {N : ℕ} (E : Fin N → ℝ) (b : ℝ) :\n    Fin N → ℝ :=\n  fun i => Real.exp (-b * E i) / ∑ j, Real.exp (-b * E j)\n\n/-- Jump weight from j to i with uniform proposals and Glauber acceptance. -/\nnoncomputable def glauberJumpWeight {N : ℕ} (n : ℕ)\n    (A : Fin N → Fin N → Prop) [DecidableRel A] (E : Fin N → ℝ) (b : ℝ) :\n    Matrix (Fin N) (Fin N) ℝ :=\n  Matrix.of fun i j =>\n    if A i j then\n      glauberGibbs E b i / ((n : ℝ) * (glauberGibbs E b i + glauberGibbs E b j))\n    else 0\n\n/-- The diagonal retains the probability of staying at the source state j. -/\nnoncomputable def glauberTransition {N : ℕ} (n : ℕ)\n    (A : Fin N → Fin N → Prop) [DecidableRel A] (E : Fin N → ℝ) (b : ℝ) :\n    Matrix (Fin N) (Fin N) ℝ :=\n  Matrix.of fun i j =>\n    if i = j then 1 - ∑ l, glauberJumpWeight n A E b l j\n    else glauberJumpWeight n A E b i j\n\n/-- A probability distribution at each step, with a Gibbs start and Glauber updates. -/\ndef isThermalGlauberRun {N : ℕ} (n : ℕ)\n    (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ) : Prop :=\n  (∀ t, (∀ i, 0 ≤ p t i) ∧ ∑ i, p t i = 1) ∧\n  p 0 = glauberGibbs E (β 0) ∧\n  (∀ t, p (t + 1) = (glauberTransition n A E (β (t + 1))).mulVec (p t))\n\n/-- Equation (41) uses the populations at k and the Gibbs weights at k + 1. -/\nnoncomputable def glauberNeighborhoodPassivity {N : ℕ}\n    (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ)\n    (k : ℕ) (i : Fin N) : ℝ :=\n  ∑ j ∈ Finset.univ.filter (fun j => A i j),\n    (glauberGibbs E (β (k + 1)) i - glauberGibbs E (β (k + 1)) j) /\n      (glauberGibbs E (β (k + 1)) i + glauberGibbs E (β (k + 1)) j) * (p k i - p k j)\n\n/-- Preservation expectation in §IV.B of arXiv:2311.10424v1 on the scoped graph class. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N n : ℕ) (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ),\n    glauberRegularNeighborhood n A → (SimpleGraph.fromRel A).Connected →\n    Function.Injective E → StrictMono β → 0 < β 0 → isThermalGlauberRun n A E β p →\n    ∀ (k : ℕ) (i : Fin N), 0 ≤ glauberNeighborhoodPassivity A E β p k i\n",
+    "state": "preparing",
+    "target_digest": "3e1521a194a819f6e0404887c5fa0dc4cf4b9596204093bf0d5e50c4195e870d"
+  },
+  "target_id": "proposition"
+}
